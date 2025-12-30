@@ -1,0 +1,77 @@
+openapi: 3.0.0
+info:
+  title: AI Chatbot API
+  description: API for AI chatbot integration with todo management
+  version: 1.0.0
+paths:
+  /api/{user_id}/chat:
+    post:
+      summary: Send a message to the AI chatbot
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          description: The ID of the authenticated user
+          schema:
+            type: string
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - message
+              properties:
+                message:
+                  type: string
+                  description: The user's message to the chatbot
+                  example: "Add buy groceries to my list"
+                conversation_id:
+                  type: integer
+                  description: Optional existing conversation ID (creates new if not provided)
+                  example: 123
+      responses:
+        '200':
+          description: AI response to the user's message
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  conversation_id:
+                    type: integer
+                    description: The conversation ID
+                    example: 123
+                  response:
+                    type: string
+                    description: The AI assistant's response
+                    example: "I've added 'buy groceries' to your task list."
+                  tool_calls:
+                    type: array
+                    description: List of MCP tools invoked
+                    items:
+                      type: object
+                      properties:
+                        name:
+                          type: string
+                          description: Name of the tool called
+                          example: "add_task"
+                        arguments:
+                          type: object
+                          description: Arguments passed to the tool
+                          example: {"user_id": "user123", "title": "buy groceries"}
+        '401':
+          description: Unauthorized - invalid or missing JWT token
+        '403':
+          description: Forbidden - user does not have access to this resource
+        '500':
+          description: Internal server error - AI service unavailable
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

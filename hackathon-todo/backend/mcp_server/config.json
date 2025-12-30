@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "name": "todo-mcp-server",
+  "description": "MCP Server for Todo Application Task Management",
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "prompts": {
+      "listChanged": false
+    }
+  }
+}

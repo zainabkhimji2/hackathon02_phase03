@@ -1,0 +1,32 @@
+{
+  "version": 2,
+  "name": "todo-app",
+  "builds": [
+    {
+      "src": "frontend/next.config.js",
+      "use": "@vercel/next",
+      "config": {}
+    },
+    {
+      "src": "backend/main.py",
+      "use": "@vercel/python",
+      "config": {}
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/backend/main.py"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/frontend/$1",
+      "continue": true
+    }
+  ],
+  "env": {
+    "NEXT_PUBLIC_API_URL": "$NEXT_PUBLIC_API_URL",
+    "DATABASE_URL": "$DATABASE_URL",
+    "JWT_SECRET": "$JWT_SECRET"
+  }
+}
